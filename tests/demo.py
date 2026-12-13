@@ -1,0 +1,37 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import os
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox','--disable-gpu'])
+ t=b.new_page(viewport={'width':390,'height':844});t.set_default_timeout(3000)
+ errors=[];t.on('pageerror',lambda e:errors.append(str(e)))
+ t.goto((Path(__file__).resolve().parents[1]/'Demo.html').as_uri())
+ t.wait_for_function('online')
+ import actions
+ def hit(s):actions.hit(t,s)
+ hit('Poproś o towar');hit('Magazyn');hit('Przyjmuję prośbę')
+ for i in range(2):hit('Przyjechał')
+ for i in range(4):hit('Wysłano')
+ hit('⚠ PANIC');hit('Znaleziono worki listowe');hit('Listówka');hit('Potwierdzam odbiór alarmu');hit('Magazyn');hit('Wysłano')
+ hit('Potwierdzono u kierownika');hit('Tak, zamknij zwózkę');assert t.evaluate('board.closed')
+ old=t.evaluate('shift')
+ hit('Wszystkie na czerwono');hit('Rozpocznij na czerwono')
+ t.wait_for_function('board.rows.length===6&&board.rows.every(c=>c.s===0&&!c.q&&!c.arrived&&!c.got)&&!board.alarm&&!board.closed')
+ assert t.evaluate('id=>parseLog(demoData[id]).closed',old)
+ hit('Przyjechał');hit('Listówka');hit('Poproś o towar');hit('Magazyn')
+ t.locator('#gear').click();hit('Nowa zwózka • wszystkie na czerwono');hit('Rozpocznij na czerwono')
+ assert 'RESET' in t.locator('#err').inner_text()
+ t.locator('#body input').last.fill('RESET');hit('Rozpocznij na czerwono')
+ t.wait_for_function('board.rows.every(c=>c.s===0&&!c.q)')
+ t.reload();t.wait_for_function('online');hit('Magazyn')
+ t.locator('#gear').click();hit('Harmonogramy i szablony');hit('Wczytaj domyślny z ESP32')
+ assert 'Katowice' in t.locator('textarea').input_value()
+ hit('Zamknij')
+ for i in range(2):hit('Przyjechał')
+ for i in range(4):hit('Wysłano')
+ hit('Potwierdzono u kierownika');hit('Tak, zamknij zwózkę')
+ print('PASS red reset, previous archive, RESET guard, repeat request, default after reload')
+ hit('Nowa zmiana');t.locator('textarea').fill('A;17:10;0;\nB;17:30;1;');hit('Rozpocznij zwózkę');t.wait_for_function('board.rows.length===2')
+ hit('Uproszczony');t.locator('.mini').first.click();hit('Przyjechał');hit('Listówka');t.locator('.mini').first.click();hit('Poproś o towar')
+ assert not errors,errors
+ print('PASS demo cycle')

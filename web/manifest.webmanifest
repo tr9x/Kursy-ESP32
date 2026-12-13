@@ -1,0 +1,12 @@
+{
+ "id":"/view","start_url":"/view","scope":"/","lang":"pl",
+ "name":"Kursy ESP32 • Zwózka","short_name":"Zwózka",
+ "description":"Magazyn i Listówka • lokalna obsługa kursów",
+ "display":"standalone","background_color":"#080d13","theme_color":"#0c1219",
+ "icons":[
+  {"src":"/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+  {"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+  {"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+ ],
+ "shortcuts":[{"name":"Magazyn","url":"/admin"},{"name":"Listówka","url":"/view"}]
+}

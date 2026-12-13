@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="pl.z3r.zwozka" android:versionCode="106" android:versionName="2.0-RC10.6">
+ <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.VIBRATE"/>
+ <application android:allowBackup="false" android:label="Zwózka" android:icon="@drawable/icon" android:networkSecurityConfig="@xml/network" android:theme="@android:style/Theme.Material.NoActionBar">
+  <activity android:name=".Panel" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize" android:windowSoftInputMode="adjustResize">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity>
+ </application>
+</manifest>

@@ -1,0 +1,24 @@
+small,.muted,label{color:var(--muted);font-size:13px}small{display:block}p{line-height:1.5}
+.brand{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--accent)}
+.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+button,select,input,textarea{font:inherit;border:1px solid var(--edge);background:#17232f;color:inherit;border-radius:11px;padding:10px;min-width:0;max-width:100%;min-height:43px}
+button{font-weight:650;font-size:14px;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.97)}button:disabled{opacity:.52;cursor:default}button:focus-visible{outline:3px solid white}
+input,textarea,select{font-size:16px;background:#0a1017;color:white}input,textarea{width:100%}label{display:grid;gap:5px}
+textarea{resize:vertical;min-height:124px;font:14px monospace}
+.primary{background:#ffd170;color:#231805;border-color:#ffdb90}
+.warn{background:#49202b;border-color:#8c3742;color:#ffdce0}
+.green{background:#113b30;color:#97f6c3;border-color:#206348}
+[hidden]{display:none!important}
+#alerts{display:grid;gap:6px}#alerts>div,.box{padding:12px;border-radius:12px;background:var(--sheet);border:1px solid var(--edge)}
+#alerts>div{margin-bottom:6px;overflow-wrap:anywhere;border-left:4px solid var(--accent)}
+#alerts .green{border-color:#26805f;background:#0b3025}
+#alerts .warn{border-color:#ce5062;background:#421825}
+.pending{box-shadow:inset 0 0 0 3px white,inset 0 0 0 5px #703502}
+.late{outline:2px solid #ff8b30;outline-offset:-2px}
+dialog{border-radius:18px;padding:16px;width:min(94vw,520px);max-height:92dvh;border:1px solid #3a5063;background:#101a24;color:inherit}
+dialog::backdrop{background:#010407df}#body,form,.stack{display:grid;gap:11px;min-width:0}#body{margin-top:14px}
+#body>*{min-width:0;overflow-wrap:anywhere}#body .row button{flex:auto}
+#notice{position:fixed;bottom:14px;left:5%;width:90%;border-radius:12px;padding:13px;background:#f6dea4;color:#181002;z-index:10;font-weight:600}
+.fit #tiles{flex:1;min-height:0;gap:4px;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));grid-template-rows:repeat(var(--rows,1),minmax(0,1fr))}
+.fit #alerts{max-height:21dvh;overflow:auto}.fit #alerts>div{padding:5px;font-size:12px}
